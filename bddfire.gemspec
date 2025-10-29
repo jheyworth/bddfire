@@ -10,7 +10,7 @@ Gem::Specification.new do |s|
   s.email       = ['shashikant.jagtap@aol.co.uk']
   s.homepage    = 'https://github.com/Shashikant86/bddfire'
   s.license = 'MIT'
-  s.required_ruby_version = '>= 1.9.3'
+  s.required_ruby_version = '>= 2.7'
   s.summary     = 'BDDfire: Automate Mobile & Web apps with less code. An instant Ruby-Cucumber BDD framework'
   s.description = 'A Wholesale framework for web, mobile, api, load, accessibility testing. Get you going in a minute. An instant setup of Ruby, Cucumber, Capybara, selenium, REST API Appium, Docker, Gatling and Axe Engine'
   s.add_runtime_dependency "bundler"
@@ -32,7 +32,7 @@ Gem::Specification.new do |s|
   s.add_runtime_dependency 'relish'
   s.add_runtime_dependency 'rubocop-checkstyle_formatter'
   s.add_runtime_dependency 'site_prism'
-  s.add_runtime_dependency 'chromedriver-helper'
+  s.add_runtime_dependency 'webdrivers', '~> 5.0'
   s.add_runtime_dependency 'magic_encoding'
   s.add_runtime_dependency 'be_valid_asset'
   s.add_runtime_dependency 'require_all', '~> 1.3.1', '>= 1.3.0'

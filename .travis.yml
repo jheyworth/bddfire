@@ -2,7 +2,9 @@ language: ruby
 cache: bundler
 
 rvm:
-  - 2.3.0
+  - 2.7
+  - 3.0
+  - 3.1
 
 before_script: 'bundle install'
 script: 'bundle exec cucumber'

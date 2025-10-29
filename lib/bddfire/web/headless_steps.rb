@@ -21,7 +21,7 @@ end
 When(/^I called network traffic of the page$/) do
   page.driver.network_traffic.each do |request|
     request.response_parts.uniq(&:url).each do |response|
-      puts "\n Responce URL #{response.url}: \n Status #{response.status}"
+      puts "\n Response URL #{response.url}: \n Status #{response.status}"
     end
   end
 end
@@ -35,8 +35,8 @@ When(/^I request response headers$/) do
   puts page.response_headers.to_a
 end
 
-When(/^I request page "(.*?)" with header name "(.*?)" value "(.*?)"$/) do |url, _name, _value|
-  page.driver.headers = { '#{name}' => '#{value}' }
+When(/^I request page "(.*?)" with header name "(.*?)" value "(.*?)"$/) do |url, name, value|
+  page.driver.headers = { "#{name}" => "#{value}" }
   visit(url)
 end
 

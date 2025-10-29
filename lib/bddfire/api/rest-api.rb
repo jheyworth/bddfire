@@ -3,18 +3,19 @@ When /^I send a (GET|PUT|POST|DELETE) request (?:for|to) "([^"]*)"(?: with the f
     request_type = args.shift.downcase
     url = args.shift
     payload = args.shift
-   
-    if (payload.nil? && request_type == 'get')
-    @response = RestClient.get url
-    elsif (payload.nil? && request_type == 'delete')
-     @response = RestClient.delete url
-    elsif (payload && request_type == 'get')
-     @response = RestClient.get url, payload	
-    elsif (payload && request_type == 'post')
-     @response = RestClient.post url, payload
-    elsif (payload && request_type == 'put')
-     @response = RestClient.post url, payload 
-   end 
+
+    @response = case request_type
+                when 'get'
+                  payload.nil? ? RestClient.get(url) : RestClient.get(url, payload)
+                when 'post'
+                  RestClient.post(url, payload)
+                when 'put'
+                  RestClient.put(url, payload)
+                when 'delete'
+                  RestClient.delete(url)
+                else
+                  raise "Unsupported request type: #{request_type}"
+                end
 end
 
 Then(/^the response should be JSON$/) do
@@ -25,20 +26,20 @@ end
 
 Then(/^the response status code should be '(\d+)'$/) do |code|
   status_code = @response.code
-  expect(status_code).to be == code.to_i
+  expect(status_code).to eq(code.to_i)
 end
 
 Then(/^the JSON response should have '(\d+)' properties$/) do |count|
-  expect(@data.keys.count).to be == count.to_i
+  expect(@data.keys.count).to eq(count.to_i)
 end
 
 Then(/^the JSON response has a "([^"]*)" property$/) do |property|
-  json_property = @data.has_key?(property)
+  json_property = @data.key?(property)
   expect(json_property).to be_truthy
 end
 
 Then(/^the JSON "([^"]*)" property equals "([^"]*)"$/) do |property, value|
-  expect(@data[property]).to be == value 
+  expect(@data[property]).to eq(value)
 end
 
 Then(/^the JSON response header has key "([^"]*)" with value of "([^"]*)"$/) do |key, value|
@@ -49,7 +50,7 @@ end
 
 Then(/^the JSON response should be$/) do |string|
   actual = JSON.parse(string)
-  expect(@data).to be == actual
+  expect(@data).to eq(actual)
 end
 
 Then(/^the response should be XML$/) do
